@@ -1,0 +1,287 @@
+/Users/icho/Library/Java/JavaVirtualMachines/openjdk-24.0.2+12-54/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=63098 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/icho/Downloads/同步空间/上学/NEU CSA/5004/week10/Final/part1/out/production/part1 cat.CatGameDemo
+====================================
+   Cat Personality & Mood Demo
+====================================
+
+>>> Scenario 1: Comparing personalities from a fresh start
+    (Each personality gets the same actions)
+
+---- Personality: BigEater ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Actions: feed(10), play(5), clean(3), sleep(4), tick()
+Status after actions under personality BigEater:
+  Hunger: 39
+  Sleepy: 50
+  Dirty : 52
+  Angry : 35
+  Mood score: 24 (HAPPY)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+
+---- Personality: Playful ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Actions: feed(10), play(5), clean(3), sleep(4), tick()
+Status after actions under personality Playful:
+  Hunger: 42
+  Sleepy: 50
+  Dirty : 50
+  Angry : 33
+  Mood score: 25 (HAPPY)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+
+---- Personality: Shy ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Actions: feed(10), play(5), clean(3), sleep(4), tick()
+Status after actions under personality Shy:
+  Hunger: 49
+  Sleepy: 56
+  Dirty : 47
+  Angry : 53
+  Mood score: -5 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+
+>>> Scenario 2: Switching personality at runtime
+
+Start as BigEater:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Apply feed(10) under BigEater:
+  Hunger: 20
+  Sleepy: 50
+  Dirty : 55
+  Angry : 40
+  Mood score: 35 (HAPPY)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Switch personality to Shy at runtime.
+Apply feed(10) again under Shy:
+  Hunger: 10
+  Sleepy: 55
+  Dirty : 55
+  Angry : 40
+  Mood score: 40 (HAPPY)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+Observation:
+  Hunger after BigEater feed(10) : 20
+  Hunger after Shy feed(10)      : 10
+  (BigEater should reduce hunger more than Shy for the same feed)
+
+>>> Scenario 3: Driving the cat into different moods/health
+
+---- 3a) Happy Playful cat ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+We will repeat 5 cycles of: feed(5), play(8), clean(2), sleep(3).
+  Cycle 1...
+  Hunger: 54
+  Sleepy: 55
+  Dirty : 56
+  Angry : 25
+  Mood score: 10 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Cycle 2...
+  Hunger: 58
+  Sleepy: 60
+  Dirty : 62
+  Angry : 2
+  Mood score: 18 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Cycle 3...
+  Hunger: 62
+  Sleepy: 65
+  Dirty : 68
+  Angry : 2
+  Mood score: 3 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Cycle 4...
+  Hunger: 66
+  Sleepy: 70
+  Dirty : 74
+  Angry : 2
+  Mood score: -12 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Cycle 5...
+  Hunger: 70
+  Sleepy: 75
+  Dirty : 80
+  Angry : 2
+  Mood score: -27 (SAD)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+End of happy playful scenario. Final mood: SAD
+
+---- 3b) Angry / Sleepy Shy cat ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+We will force the shy cat to play(5) several times.
+  Forced play round 1: play(5)
+  Hunger: 57
+  Sleepy: 63
+  Dirty : 56
+  Angry : 56
+  Mood score: -32 (SAD)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Forced play round 2: play(5)
+  Hunger: 64
+  Sleepy: 76
+  Dirty : 62
+  Angry : 62
+  Mood score: -64 (SAD)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Forced play round 3: play(5)
+  Hunger: 71
+  Sleepy: 89
+  Dirty : 68
+  Angry : 68
+  Mood score: -96 (SAD)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  Forced play round 4: play(5)
+  Hunger: 78
+  Sleepy: 102
+  Dirty : 74
+  Angry : 74
+  Mood score: -100 (SLEEPY)
+  Health: 94 (HEALTHY)
+  Alive? true, Sick? false
+
+  Forced play round 5: play(5)
+  Hunger: 85
+  Sleepy: 115
+  Dirty : 80
+  Angry : 80
+  Mood score: -100 (SLEEPY)
+  Health: 82 (HEALTHY)
+  Alive? true, Sick? false
+
+  Forced play round 6: play(5)
+  Hunger: 92
+  Sleepy: 128
+  Dirty : 86
+  Angry : 86
+  Mood score: -100 (SLEEPY)
+  Health: 70 (HEALTHY)
+  Alive? true, Sick? false
+
+End of shy cat scenario. Final mood: SLEEPY
+
+---- 3c) Neglected BigEater cat (health deterioration) ----
+Initial status:
+  Hunger: 50
+  Sleepy: 50
+  Dirty : 50
+  Angry : 50
+  Mood score: 0 (BORED)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+We will neglect the cat and only call tick() up to 40 times.
+  After 5 ticks:
+  Hunger: 75
+  Sleepy: 65
+  Dirty : 70
+  Angry : 55
+  Mood score: -65 (SAD)
+  Health: 100 (HEALTHY)
+  Alive? true, Sick? false
+
+  After 10 ticks:
+  Hunger: 100
+  Sleepy: 80
+  Dirty : 90
+  Angry : 60
+  Mood score: -100 (SAD)
+  Health: 92 (HEALTHY)
+  Alive? true, Sick? false
+
+  After 15 ticks:
+  Hunger: 125
+  Sleepy: 95
+  Dirty : 110
+  Angry : 65
+  Mood score: -100 (SAD)
+  Health: 34 (HEALTHY)
+  Alive? true, Sick? false
+
+  After 17 ticks:
+  Hunger: 135
+  Sleepy: 101
+  Dirty : 118
+  Angry : 67
+  Mood score: -100 (SAD)
+  Health: 0 (DEAD)
+  Alive? false, Sick? false
+
+The cat has died due to extreme neglect.
+End of neglected big eater scenario. Final mood: SAD, healthState: DEAD
+
+
+=== Demo finished ===
+
+Process finished with exit code 0

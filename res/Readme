@@ -1,0 +1,262 @@
+# Cat Tamagotchi Game
+
+## About / Overview
+
+This project implements a simple **virtual cat Tamagotchi** game using Java and Swing.
+The player adopts a cat, chooses a personality, and then keeps the cat alive and happy by feeding, playing, cleaning, letting it sleep, healing it, and advancing time.
+
+The program uses an MVC-style design:
+
+* **Model** stores the cat’s internal state (hunger, sleepiness, dirtiness, anger, health, mood, personality).
+* **View (`CatSwingView`)** is a Swing GUI that shows:
+
+  * Text status
+  * Progress bars for each need
+  * A pixel-style cat whose appearance changes with mood, health, personality, and last action.
+* **Controller (`CatSwingController`)** connects the GUI to the model and contains all interaction logic.
+
+---
+
+## List of Features
+
+* **Start screen**
+
+  * Enter a cat name.
+  * Choose one of three personalities: `BigEater`, `Playful`, `Shy`.
+* **Main game screen**
+
+  * Text description of the cat’s current state.
+  * Progress bars for **Hunger**, **Sleepiness**, **Dirtiness**, **Anger**, and **Health**.
+  * Pixel-style cat:
+
+    * Different base colors and patterns per personality:
+
+      * BigEater: brown tabby with stripes.
+      * Playful: orange tabby with stripes.
+      * Shy: “cow cat” (black body with white face/chest).
+    * Expression and decorations change with mood, health state, and last action
+      (happy/sad/angry/sleepy, sick/healthy/dead, eating, playing, cleaning, sleeping, healing).
+* **Actions**
+
+  * **Feed** with a user-entered amount.
+  * **Play** for a user-entered number of minutes.
+  * **Clean** for a user-entered number of minutes.
+  * **Sleep** for a user-entered number of minutes.
+  * **Tick** to advance time.
+  * **Heal** to treat a sick cat.
+  * **Reset Game** to start over.
+* **Personality system**
+
+  * Personalities are implemented via strategy objects (e.g., `BigEaterCatPersonality`, `PlayfulCatPersonality`, `ShyCatPersonality`).
+  * Each personality changes how quickly needs increase/decrease and how actions affect the cat.
+  * Personality can be changed during the game via a combo box + button.
+* **Messages panel**
+
+  * Logs each action and key events (feeding, playing, time passing, sickness, death, etc.).
+* **Basic game-over condition**
+
+  * When the cat’s health reaches 0 or other death conditions are met, the game reports that the cat has died and shows a “dead” cat.
+
+---
+
+## How To Run
+
+### 1. Running the JAR file
+
+Requirements:
+
+* Java 17 or later installed and on your `PATH`.
+
+Steps:
+
+1. Locate the executable JAR file in the project:
+
+   * `res/cat_jar/part1.jar`
+2. From the project root, run:
+
+   ```bash
+   java -res/cat_jar/part1.jar`
+   ```
+
+This will launch the Swing GUI.
+
+### 2. Command-line arguments
+
+* **No command-line arguments are required.**
+* Any extra arguments provided on the command line are currently **ignored**.
+
+---
+
+## How to Use the Program
+
+1. **Start Screen**
+
+   * Enter a **cat name** in the text field.
+   * Select a **Personality** from the drop-down (`BigEater`, `Playful`, `Shy`).
+   * Click **“Start Game”** to open the main game screen.
+
+2. **Reading the status**
+
+   * The **“Cat Status”** panel shows:
+
+     * A text summary of hunger, sleepiness, dirtiness, anger, and health.
+     * Five progress bars:
+
+       * Higher **Hunger / Sleepiness / Dirtiness / Anger** are bad.
+       * Higher **Health** is good.
+   * The pixel cat on the right gives a visual cue:
+
+     * Happy / sad / angry / sleepy faces.
+     * S-shaped tail and different body colors by personality.
+     * Sick state turns the cat green with spots.
+     * Dead state shows X eyes and a gray body.
+
+3. **Performing actions**
+
+   * In the **“Actions”** panel:
+
+     * Set a non-negative integer in the text field, then click the corresponding button:
+
+       * **Feed amount** → **Feed**
+       * **Play minutes** → **Play**
+       * **Clean minutes** → **Clean**
+       * **Sleep minutes** → **Sleep**
+     * If the input is not a valid non-negative integer, the program treats it as `0`.
+   * Each action updates the model, then the controller refreshes:
+
+     * Status text
+     * Progress bars
+     * Pixel cat (including a food bowl / yarn ball / bubbles / “Zzz” / syringe, etc.).
+
+4. **Advancing time**
+
+   * Click **Tick** to advance one unit of time.
+   * Over time, needs generally get worse (e.g., hunger increases), and health may drop if the cat is neglected.
+
+5. **Personality controls**
+
+   * In the **“Time & Personality”** area:
+
+     * Use the **Personality** combo box to select a personality.
+     * Click **“Change Personality”** to apply it.
+   * The **Personality Details** text area describes how the current personality behaves.
+
+6. **Healing and resetting**
+
+   * Click **Heal** to treat a sick cat; the cat’s appearance shows a healing animation (bandage, syringe, green “++” effect).
+   * Click **Reset Game** to start a completely new game (you will go back to the start screen).
+
+7. **Game over**
+
+   * If the cat dies:
+
+     * A message like “Your cat has died. Game over.” appears in the messages area.
+     * The pixel cat shows a dead expression.
+   * You can then click **Reset Game** to start again.
+
+---
+
+## Design / Model Changes
+
+Compared to the earlier design ideas and console-based versions, the main changes are:
+
+1. **Strategy-based personalities**
+
+   * Original idea: have one monolithic model with hard-coded rules for “BigEater”, “Playful”, and “Shy”.
+   * Final design: introduced a `CatPersonality` strategy interface and separate classes
+     (`BigEaterCatPersonality`, `PlayfulCatPersonality`, `ShyCatPersonality`).
+   * **Reason:**
+
+     * Makes it easier to tune or add new personalities.
+     * Follows the Strategy pattern and keeps the model logic cleaner.
+
+2. **Separated Swing view (`CatSwingView`)**
+
+   * Initial drafts mixed UI code and game logic together.
+   * Final design:
+
+     * `CatModel` / `CatModelImpl` store only game state and rules.
+     * `CatSwingView` builds only Swing widgets and provides a clean API (getters for input, setters for status, and listener registration methods).
+     * `CatSwingController` reads user input from the view, calls model methods, and then refreshes the view.
+   * **Reason:**
+
+     * Better MVC separation.
+     * Easier testing and future replacement of the view if needed.
+
+3. **Pixel cat rendering**
+
+   * Early versions used very simple placeholder graphics.
+   * Final version uses a custom `JPanel` (`PixelCatPanel`) that:
+
+     * Draws a consistent cat shape (head, body, paws, S-shaped tail).
+     * Changes colors and patterns by personality.
+     * Changes expression and accessories (food bowl, yarn ball, bubbles, “Zzz”, health effects) based on mood, health, and the last action.
+   * **Reason:**
+
+     * Improves feedback to the player.
+     * Makes the personality and mood more readable without extra text.
+
+If needed, additional version notes can be added here (e.g., v1: console only; v2: basic Swing; v3: strategy personalities + improved pixel cat).
+
+---
+
+## Assumptions
+
+During implementation, the following assumptions were made:
+
+* **State ranges**
+
+  * Hunger, sleepiness, dirtiness, and anger are stored on a fixed numeric scale (e.g., 0–150).
+  * Health is stored on a scale of 0–100.
+* **Input validation**
+
+  * Action inputs (feed amount, play/clean/sleep minutes) are expected to be integers.
+  * Non-numeric or negative inputs are treated as `0` and do not throw an exception.
+* **Time model**
+
+  * Each call to `tick()` represents a fixed unit of time.
+  * All natural “decay” of needs happens in discrete steps when `tick()` is called, not continuously.
+* **Single pet**
+
+  * The program supports exactly one cat at a time; there is no multi-pet management.
+* **Screen size**
+
+  * The default window size created in `CatSwingView` is assumed to be sufficient; resizing is not strictly required for the assignment.
+
+These assumptions were chosen to keep the logic simple and align with the project requirements.
+
+---
+
+## Limitations
+
+* **No save/load feature**
+
+  * The game state is not persisted to disk. Closing the program or resetting the game loses all progress.
+* **Limited personalities**
+
+  * Only three personalities are implemented (`BigEater`, `Playful`, `Shy`). Adding new ones would require adding new `CatPersonality` implementations.
+* **Single resolution UI**
+
+  * The pixel-art cat and layout are tuned for the default window size; extreme resizing may not look ideal.
+* **No keyboard controls / accessibility**
+
+  * Interaction is mouse-only (buttons, combo boxes). There are no keyboard shortcuts or screen-reader specific features.
+* **Basic warning system**
+
+  * The main feedback for “pet in trouble” is via the bars, pixel cat expression, and log messages. There is no separate popup dialog or sound.
+
+If any project requirement is not fully implemented or occasionally fails, it should be explicitly listed here as well.
+
+---
+
+## Citations
+
+If you used any external resources (websites, papers, tutorials, AI tools, etc.), list them here in APA style.
+Example entries (replace or remove as appropriate):
+
+* Oracle. (n.d.). *The Java™ Tutorials: Trail: Creating a GUI With JFC/Swing.* Retrieved Month Day, Year, from [https://docs.oracle.com/javase/tutorial/uiswing/](https://docs.oracle.com/javase/tutorial/uiswing/)
+* Any other sites, books, or papers you actually used.
+
+If you did not use any external resources beyond course materials, you can state:
+
+> No external sources were used in the development of this project beyond the course slides and assignment handout.
